@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sanket Dhanorkar — Computer Science & Design student and aspiring developer." />
+  <title>Sanket Dhanorkar | Developer Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#080910;--panel:#111321;--text:#f4f3fb;--muted:#a3a2b5;--purple:#a78bfa;--line:#ffffff14}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,88%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#080910dc;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;font-size:1.2rem;letter-spacing:-1px}.brand span{color:var(--purple)}
+    .links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:.86rem}
+    .links a:hover{color:var(--purple)}
+    .contact-link,.btn{display:inline-flex;align-items:center;gap:9px;border:1px solid #a78bfa70;padding:11px 17px;border-radius:7px}
+    .menu{display:none;background:none;color:white;border:0;font-size:1.5rem}
+    .hero{min-height:680px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:35px;position:relative}
+    .hero:before{content:"";position:absolute;width:460px;height:460px;right:0;top:80px;background:radial-gradient(circle,#8254df30,transparent 68%);pointer-events:none}
+    .kicker,.label{font: .72rem 'DM Mono',monospace;letter-spacing:2px;color:var(--purple);text-transform:uppercase}
+    .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #a78bfa42;border-radius:30px;padding:8px 13px;color:#d7caff;font: .68rem 'DM Mono',monospace;margin-bottom:28px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#9ae6b4;box-shadow:0 0 12px #9ae6b4}
+    h1{font-size:clamp(3.5rem,8vw,6.7rem);line-height:.98;letter-spacing:-.075em;margin:13px 0 25px}
+    h1 span,.gradient{background:linear-gradient(100deg,#c4b5fd,#8b5cf6 55%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .role{font-size:1.25rem;color:#e4e1f0;max-width:590px}
+    .intro{color:var(--muted);max-width:550px;margin:17px 0 28px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:linear-gradient(110deg,#8b5cf6,#6d4ad2);border:0;font-weight:650;transition:.25s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #8b5cf633}
+    .btn.secondary{background:transparent;border:1px solid #ffffff35}
+    .codebox{position:relative;background:linear-gradient(145deg,#17182a,#0e101b);border:1px solid #a78bfa42;border-radius:15px;padding:20px;box-shadow:0 25px 90px #0008;transform:rotate(2deg)}
+    .window{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:17px;color:#88869e;font: .7rem 'DM Mono',monospace}
+    .window i{width:8px;height:8px;background:#a78bfa;border-radius:50%}.window i:nth-child(2){opacity:.65}.window i:nth-child(3){opacity:.35}.window span{margin-left:auto}
+    pre{white-space:pre-wrap;font: .83rem/2 'DM Mono',monospace;color:#ded9f0}
+    .kw{color:#c4b5fd}.str{color:#86efac}.comment{color:#77758c}
+    section{padding:100px 0;border-top:1px solid var(--line)}
+    .section-head{font-size:clamp(2.2rem,5vw,3.7rem);letter-spacing:-.06em;line-height:1.1;margin:14px 0}
+    .sub{color:var(--muted);max-width:650px;margin-top:14px}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:start}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .fact,.skill,.project{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:20px}
+    .fact small{display:block;color:var(--purple);font: .68rem 'DM Mono',monospace;margin-bottom:8px}.fact strong{font-size:.95rem}
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:35px}
+    .skill{font-size:.9rem;font-weight:650;transition:.2s}.skill:hover,.project:hover{border-color:#a78bfa77;transform:translateY(-4px)}
+    .skill small{display:block;color:var(--purple);font: .65rem 'DM Mono',monospace;margin-bottom:12px}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}
+    .project{min-height:250px;display:flex;flex-direction:column;transition:.2s}
+    .project .num{color:var(--purple);font: .7rem 'DM Mono',monospace}
+    .project .type{color:var(--purple);font: .67rem 'DM Mono',monospace;margin-top:27px}
+    .project h3{font-size:1.15rem;margin:8px 0}
+    .project p{font-size:.83rem;color:var(--muted)}
+    .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:20px}
+    .tags span{font-size:.65rem;color:#d7caff;background:#a78bfa18;padding:5px 8px;border-radius:4px}
+    .contact-panel{border:1px solid #a78bfa42;background:radial-gradient(circle at 90% 0,#7c3aed20,transparent 45%),var(--panel);padding:45px;border-radius:16px}
+    .contact-panel .section-head{max-width:650px}
+    footer{padding:28px 0;color:var(--muted);font-size:.75rem;display:flex;justify-content:space-between;gap:15px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding:100px 0 80px}.codebox{max-width:430px;margin:15px 0 0 10px}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.wrap{width:90%}.menu{display:block}.links{display:none;position:absolute;top:76px;left:0;right:0;padding:22px 5%;background:#10111c;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.links.open{display:flex}.contact-link{text-align:center;justify-content:center}.hero{padding-top:75px}h1{font-size:4rem}.role{font-size:1.05rem}section{padding:75px 0}.projects{grid-template-columns:1fr}.contact-panel{padding:27px 22px}footer{flex-direction:column}.facts{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">SANKET<span>.</span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <div class="links" id="navLinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a class="contact-link" href="#contact">Let's connect ↗</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="pill"><span class="dot"></span> COMPUTER SCIENCE & DESIGN STUDENT</div>
+      <p class="kicker">HELLO, I'M</p>
+      <h1>Sanket<br><span>Dhanorkar.</span></h1>
+      <p class="role">I build for the web, and I'm always learning what's next.</p>
+      <p class="intro">A Computer Science & Design student interested in frontend development, user experience and turning ideas into useful digital experiences.</p>
+      <div class="actions"><a class="btn" href="#projects">Explore my work ↗</a><a class="btn secondary" href="#contact">Get in touch</a></div>
+    </div>
+    <div class="codebox" aria-label="Decorative code sample">
+      <div class="window"><i></i><i></i><i></i><span>about-me.js</span></div>
+      <pre><span class="kw">const</span> developer = {
+  name: <span class="str">"Sanket"</span>,
+  field: <span class="str">"Computer Science"</span>,
+  interests: [
+    <span class="str">"Web Development"</span>,
+    <span class="str">"UI/UX Design"</span>
+  ],
+  mindset: <span class="str">"Always learning"</span>
+};
+
+<span class="comment">// building one project at a time</span></pre>
+    </div>
+  </div>
+
+  <section id="about"><div class="wrap about-grid">
+    <div><p class="label">01 / ABOUT ME</p><h2 class="section-head">Curious mind.<br><span class="gradient">Creative builder.</span></h2>
+      <p class="sub">I'm pursuing B.Tech in Computer Science & Design at YCCE, Nagpur. I enjoy learning how websites work, creating clean interfaces and exploring ways technology can solve everyday problems. I'm currently growing my development skills through hands-on projects.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><small>EDUCATION</small><strong>B.Tech – CSD</strong></div>
+      <div class="fact"><small>COLLEGE</small><strong>YCCE, Nagpur</strong></div>
+      <div class="fact"><small>FOCUS</small><strong>Frontend Development</strong></div>
+      <div class="fact"><small>ALSO INTERESTED IN</small><strong>UI/UX & AI</strong></div>
+    </div>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <p class="label">02 / MY TOOLKIT</p><h2 class="section-head">Tools I'm <span class="gradient">learning.</span></h2>
+    <p class="sub">A growing toolkit. I'll keep adding technologies as I build and gain experience.</p>
+    <div class="skills">
+      <div class="skill"><small>01</small>HTML</div><div class="skill"><small>02</small>CSS</div>
+      <div class="skill"><small>03</small>JavaScript</div><div class="skill"><small>04</small>React.js</div>
+      <div class="skill"><small>05</small>C++</div><div class="skill"><small>06</small>MySQL</div>
+      <div class="skill"><small>07</small>Figma</div><div class="skill"><small>08</small>Git & GitHub</div>
+    </div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <p class="label">03 / SELECTED WORK</p><h2 class="section-head">Projects & <span class="gradient">experiments.</span></h2>
+    <p class="sub">A few projects and design exercises. Replace the demo links with your actual repositories and live previews.</p>
+    <div class="projects">
+      <article class="project"><span class="num">PROJECT / 01</span><span class="type">FRONTEND DEVELOPMENT</span><h3>Netflix India UI Clone</h3><p>A streaming-platform landing page recreation focused on layout, styling and responsive design.</p><div class="tags"><span>HTML</span><span>CSS</span></div></article>
+      <article class="project"><span class="num">PROJECT / 02</span><span class="type">UI/UX DESIGN</span><h3>Mental Health App UX</h3><p>A Figma design exercise exploring a friendly and accessible mental wellness experience.</p><div class="tags"><span>Figma</span><span>UX Research</span></div></article>
+      <article class="project"><span class="num">PROJECT / 03</span><span class="type">INTERFACE DESIGN</span><h3>Voice Interface Design</h3><p>An exploration of voice interaction patterns and simple user interface flows.</p><div class="tags"><span>Figma</span><span>UI/UX</span></div></article>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap"><div class="contact-panel">
+    <p class="label">04 / CONTACT</p><h2 class="section-head">Have a project in mind?<br><span class="gradient">Let's talk.</span></h2>
+    <p class="sub">I'm open to connecting with fellow learners, developers and people working on interesting ideas.</p>
+    <div class="actions" style="margin-top:25px"><a class="btn" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a><a class="btn secondary" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a class="btn secondary" href="https://linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+  </div></div></section>
+</main>
+<footer class="wrap"><span class="brand">SANKET<span>.</span></span><span>Dessigned & built with curiosity.</span><span>© <span id="year"></span> Sanket Dhanorkar</span></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
